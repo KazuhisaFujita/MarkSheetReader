@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+out_extract/
+out_extract_*/
+out_score/
+out_score_*/
+tmp_legacy_ref/
+scans/
+.venv/

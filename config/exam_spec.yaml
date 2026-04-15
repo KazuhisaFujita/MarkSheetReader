@@ -1,0 +1,6 @@
+exam_id: "EXAM-001"
+version: "v1"
+title: "Sample Exam"
+subject: "Sample Subject"
+date: "2026-02-09"
+question_count: 40

@@ -1,0 +1,8 @@
+opencv-python
+numpy
+PyYAML
+reportlab
+PyMuPDF
+pdf2image
+Pillow
+qrcode

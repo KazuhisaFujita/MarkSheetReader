@@ -1,0 +1,19 @@
+warp_size: [2400, 1700]
+threshold_method: "fixed"
+threshold_value: 180
+adaptive_block_size: 31
+adaptive_c: 10
+morphology:
+  enable: true
+  kernel_size: 3
+  iterations: 1
+decision:
+  min_fill: 0.20
+  min_diff: 0.08
+  multi_min_fill: 0.20
+id_decision:
+  min_fill: 0.25
+  min_diff: 0.10
+  multi_min_fill: 0.20
+alignment_error_max: 8.0
+reference_diff_threshold: 24

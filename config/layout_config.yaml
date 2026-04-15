@@ -1,0 +1,32 @@
+aruco_dictionary: "DICT_4X4_50"
+page_orientation: "landscape"
+render_engine: "latex"
+latex_compile: true
+latex_engine: "platex"
+font_name: "HeiseiKakuGo-W5"
+# If you want to use a TTF font, set font_path and font_name accordingly.
+# font_path: "fonts/NotoSansJP-Regular.ttf"
+margin_mm: 10
+header_offset_mm: 10
+marker_size_mm: 9
+marker_offset_mm: 6
+header_height_mm: 40
+bubble_size_mm: 4.0
+bubble_gap_mm: 1.6
+digit_gap_mm: 4.0
+student_id_origin_mm: [15, 100]
+student_id_writein_height_mm: 6
+student_id_writein_gap_mm: 3
+name_box_mm: [15, 40, 90, 12]
+question_origin_mm: [120, 75]
+question_row_gap_mm: 6.5
+question_col_gap_mm: 75.0
+question_column_count: 2
+question_rows_per_column: 20
+instruction_origin_mm: [15, 70]
+text_color: [0, 255, 255]
+qr_enabled: false
+qr_origin_mm: [170, 20]
+qr_size_mm: 18
+qr_salt: "fixed_salt"
+bubble_stroke_color: [0, 1, 1]
