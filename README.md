@@ -85,6 +85,7 @@ out_score/
 
 **1. マークシートの生成（まだの場合）**
 ```bash
+source .venv/bin/activate
 PYTHONPATH=src python -m marksheet generate \
   --exam-spec config/exam_spec.yaml \
   --layout-config config/layout_config.yaml \
@@ -95,6 +96,7 @@ PYTHONPATH=src python -m marksheet generate \
 **2. 回収・スキャン後、マークの抽出**
 スキャンした回答を `scans/` などに入れた状態で実行します。
 ```bash
+source .venv/bin/activate
 PYTHONPATH=src python -m marksheet extract \
   --input scans \
   --template out/template.json \
@@ -104,6 +106,7 @@ PYTHONPATH=src python -m marksheet extract \
 
 **3. 採点の実行**
 ```bash
+source .venv/bin/activate
 PYTHONPATH=src python -m marksheet score \
   --extracted out_extract/extracted.jsonl \
   --answer-key config/answer_key.yaml \

@@ -6,7 +6,7 @@
 \pagestyle{empty}
 \graphicspath{{./}}
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=-1mm]
+\noindent\begin{tikzpicture}[x=1mm,y=-1mm]
 \useasboundingbox (0,0) rectangle (297.00,210.00);
 \definecolor{bubble}{RGB}{0,255,255}
 \definecolor{textc}{RGB}{0,255,255}
@@ -20,7 +20,8 @@
 \node[anchor=west,text=textc] at (15.00,74.50) {\fontsize{8}{8}\selectfont ×印・チェックではなく塗りつぶしで記入。};
 \node[anchor=west,text=textc] at (15.00,79.00) {\fontsize{8}{8}\selectfont 修正は消しゴムで完全に消して下さい。};
 \node[anchor=west,text=textc] at (15.00,83.50) {\fontsize{8}{8}\selectfont 青・緑などのペンは使用しないで下さい。};
-\node[anchor=west,text=textc] at (15.00,87.00) {\fontsize{8}{8}\selectfont 学籍番号};
+\draw[color=bubble,line width=0.2mm] (15.00,85.00) rectangle ++(64.00,6.00);
+\node[text=textc] at (47.00,88.00) {\fontsize{8}{8}\selectfont 学籍番号};
 \draw[color=bubble,line width=0.2mm] (15.00,91.00) rectangle ++(8.00,63.40);
 \draw[color=bubble,line width=0.2mm] (15.00,91.00) rectangle ++(8.00,6.00);
 \draw[color=bubble,line width=0.2mm] (17.00,100.00) rectangle ++(4.00,4.00);

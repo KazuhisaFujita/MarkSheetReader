@@ -8,3 +8,8 @@ out_score_*/
 tmp_legacy_ref/
 scans/
 .venv/
+out/marksheet.dvi
+out/marksheet.log
+out/marksheet.aux
+*.pdf
+*.csv

@@ -2,7 +2,7 @@ opencv-python
 numpy
 PyYAML
 reportlab
-PyMuPDF
+PyMuPDF>=1.24.3
 pdf2image
 Pillow
 qrcode

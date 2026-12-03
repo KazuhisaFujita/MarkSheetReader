@@ -232,12 +232,15 @@ def generate_marksheet(exam_spec_path: Path, layout_config_path: Path, out_dir: 
         text_rgb = _get_text_rgb(layout)
         pdf.setFillColorRGB(text_rgb[0] / 255, text_rgb[1] / 255, text_rgb[2] / 255)
         pdf.setFont(font_name, 8)
-        pdf.drawString(sid_origin_x_pt, sid_origin_y_pt + writein_gap_pt + writein_height_pt + 6, "学籍番号")
+        header_bottom = sid_origin_y_pt + writein_gap_pt + writein_height_pt
+        header_height = _mm_to_pt(6)
+        pdf.drawCentredString(sid_origin_x_pt + 4 * digit_pitch_pt, header_bottom + (header_height - 8) / 2 + 1, "学籍番号")
         stroke_color = layout["bubble_stroke_color"]
         if isinstance(stroke_color, (list, tuple)) and len(stroke_color) == 3:
             pdf.setStrokeColorRGB(stroke_color[0], stroke_color[1], stroke_color[2])
         else:
             pdf.setStrokeColor(stroke_color)
+        pdf.rect(sid_origin_x_pt, header_bottom, 8 * digit_pitch_pt, header_height, stroke=1, fill=0)
     for digit_index in range(8):
         frame_x = sid_origin_x_pt + digit_index * digit_pitch_pt
         bubble_x = frame_x + (column_frame_width_pt - bubble_size_pt) / 2
@@ -445,7 +448,7 @@ def _generate_latex(
         lines.extend(_latex_font_setup(font_name, str(font_path) if font_path else None))
     lines.append(r"\graphicspath{{./}}")
     lines.append(r"\begin{document}")
-    lines.append(r"\begin{tikzpicture}[x=1mm,y=-1mm]")
+    lines.append(r"\noindent\begin{tikzpicture}[x=1mm,y=-1mm]")
     lines.append(rf"\useasboundingbox (0,0) rectangle ({page_w_mm:.2f},{page_h_mm:.2f});")
     lines.append(rf"\definecolor{{bubble}}{{RGB}}{{{bubble_rgb[0]},{bubble_rgb[1]},{bubble_rgb[2]}}}")
     lines.append(rf"\definecolor{{textc}}{{RGB}}{{{text_rgb[0]},{text_rgb[1]},{text_rgb[2]}}}")
@@ -490,8 +493,12 @@ def _generate_latex(
     grid_height_mm = 10 * spec.bubble_size_mm + 9 * spec.bubble_gap_mm
     writein_height_mm = spec.student_id_writein_height_mm
     writein_gap_mm = spec.student_id_writein_gap_mm
+    header_y = sid_origin_y_mm - writein_gap_mm - writein_height_mm - 6
     lines.append(
-        rf"\node[anchor=west,text=textc] at ({sid_origin_x_mm:.2f},{sid_origin_y_mm - writein_gap_mm - writein_height_mm - 4:.2f}) {{\fontsize{{8}}{{8}}\selectfont 学籍番号}};"
+        rf"\draw[color=bubble,line width=0.2mm] ({sid_origin_x_mm:.2f},{header_y:.2f}) rectangle ++({8 * digit_pitch_mm:.2f},6.00);"
+    )
+    lines.append(
+        rf"\node[text=textc] at ({sid_origin_x_mm + 4 * digit_pitch_mm:.2f},{header_y + 3:.2f}) {{\fontsize{{8}}{{8}}\selectfont 学籍番号}};"
     )
     for digit_index in range(8):
         frame_x = sid_origin_x_mm + digit_index * digit_pitch_mm

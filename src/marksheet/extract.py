@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import cv2
-import fitz
+import pymupdf
 import numpy as np
 from pdf2image import convert_from_path
 from pdf2image.exceptions import PDFInfoNotInstalledError
@@ -61,13 +61,13 @@ def _load_reference_blue(template_path: Path, warp_size: Tuple[int, int]) -> Opt
         return None
 
     warp_w, warp_h = warp_size
-    with fitz.open(reference_pdf) as document:
+    with pymupdf.open(reference_pdf) as document:
         if len(document) == 0:
             return None
         page = document[0]
         scale_x = warp_w / page.rect.width
         scale_y = warp_h / page.rect.height
-        pixmap = page.get_pixmap(matrix=fitz.Matrix(scale_x, scale_y), alpha=False)
+        pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale_x, scale_y), alpha=False)
         samples = np.frombuffer(pixmap.samples, dtype=np.uint8)
         image = samples.reshape(pixmap.height, pixmap.width, pixmap.n)
 
@@ -101,9 +101,9 @@ def _iter_input_pages(input_path: Path) -> Iterable[Tuple[np.ndarray, str, Optio
 
 def _iter_pdf_pages(pdf_path: Path, dpi: int = 300) -> Iterable[Tuple[np.ndarray, str, int]]:
     zoom = dpi / 72.0
-    matrix = fitz.Matrix(zoom, zoom)
+    matrix = pymupdf.Matrix(zoom, zoom)
 
-    with fitz.open(pdf_path) as document:
+    with pymupdf.open(pdf_path) as document:
         for idx, page in enumerate(document):
             pixmap = page.get_pixmap(matrix=matrix, alpha=False)
             samples = np.frombuffer(pixmap.samples, dtype=np.uint8)
